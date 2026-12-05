@@ -1,6 +1,14 @@
 #!/bin/sh
 set -eu
 
+# This pak is for stock firmware. On xylem (Leaf's own OS) it must not run at
+# all, because the manager's self-heal would rewrite Leaf's Ports runner; xylem
+# has its own PortMaster pak. Refuse before anything is written.
+if [ -e "${PORTMASTER_MLP1_XYLEM_BOARD_FILE:-/etc/gg/board}" ]; then
+  echo "PortMaster: this build is for stock firmware and does not run on xylem" >&2
+  exit 1
+fi
+
 PAK_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 
 find_sdcard_root() {

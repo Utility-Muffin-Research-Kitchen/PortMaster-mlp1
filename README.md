@@ -24,6 +24,7 @@ make multi-source-fixtures
 make artwork-fixtures
 make move-fixtures
 make autoinstall-fixtures
+make xylem-guard-smoke
 make package-platform PLATFORM=mlp1
 make dist-pakrat
 ```
