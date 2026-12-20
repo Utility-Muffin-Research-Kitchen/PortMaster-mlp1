@@ -65,9 +65,10 @@ the staged test package's runtime lock is rewritten to the local feed too.
 `make update-failure-fixtures` exercises the manager-owned GUI update failure
 paths against a temporary SD/userdata root.
 
-PortMaster is Pak Rat-owned. Leaf exposes
+PortMaster is Pak Rat-owned. Leaf 0.14 (its `release/0.14` branch) exposes
 `make stage-app APP=PortMaster-mlp1 DEVICE=mlp1` only for explicit developer
-and acceptance staging; PortMaster must remain absent from default
+and acceptance staging (Leaf 1.x on xylem uses PortMaster-xylem instead).
+PortMaster must remain absent from default
 `STAGE_APPS`, release ZIPs, and `managed_apps`. Install, update, adoption, and
 uninstall testing must still go through a Pak Rat catalog.
 
